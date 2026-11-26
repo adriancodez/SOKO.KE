@@ -6,6 +6,7 @@
 
 document.addEventListener("DOMContentLoaded", () => {
 
+
     // =====================================
     // 1. MOBILE NAVIGATION
     // =====================================
@@ -24,7 +25,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
         });
 
-        // Close menu after selecting a link
         navigationLinks.forEach((link) => {
 
             link.addEventListener("click", () => {
@@ -37,7 +37,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
         });
 
-        // Close menu when clicking outside
         document.addEventListener("click", (event) => {
 
             const clickedInsideMenu = navigation.contains(event.target);
@@ -53,7 +52,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
         });
 
-        // Close menu with Escape key
         document.addEventListener("keydown", (event) => {
 
             if (event.key === "Escape") {
@@ -121,13 +119,9 @@ document.addEventListener("DOMContentLoaded", () => {
     // =====================================
 
     const applicationForm = document.getElementById("opportunityForm");
-
     const applicationFrame = document.getElementById("applicationResponse");
-
     const applicationButton = document.getElementById("applicationSubmit");
-
     const applicationMessage = document.getElementById("applicationMessage");
-
 
     if (
         applicationForm &&
@@ -137,19 +131,64 @@ document.addEventListener("DOMContentLoaded", () => {
     ) {
 
         let isSubmitting = false;
-        let submissionStarted = false;
+        let confirmationTimer;
 
-        // Show form feedback
-        const showMessage = (message, type) => {
+        const originalButtonText = applicationButton.innerHTML;
+
+
+        // Display application feedback
+        function showMessage(message, type) {
 
             applicationMessage.textContent = message;
-
             applicationMessage.className = `form-message ${type}`;
 
-        };
+        }
 
 
-        // Handle form submission
+        // Listen for the actual Apps Script response
+        window.addEventListener("message", (event) => {
+
+            // Only accept messages from our application iframe
+            if (event.source !== applicationFrame.contentWindow) {
+                return;
+            }
+
+            const response = event.data;
+
+            if (
+                !response ||
+                response.type !== "SOKO_APPLICATION_RESULT"
+            ) {
+                return;
+            }
+
+            if (!isSubmitting) {
+                return;
+            }
+
+            clearTimeout(confirmationTimer);
+
+            isSubmitting = false;
+
+            applicationButton.disabled = false;
+            applicationButton.innerHTML = originalButtonText;
+
+            if (response.success) {
+
+                showMessage(response.message, "success");
+
+                applicationForm.reset();
+
+            } else {
+
+                showMessage(response.message, "error");
+
+            }
+
+        });
+
+
+        // Handle application submission
         applicationForm.addEventListener("submit", (event) => {
 
             if (isSubmitting) {
@@ -167,50 +206,26 @@ document.addEventListener("DOMContentLoaded", () => {
             }
 
             isSubmitting = true;
-            submissionStarted = true;
 
-            // Disable button to prevent duplicate submissions
             applicationButton.disabled = true;
 
-            applicationButton.innerHTML = "Submitting Application...";
+            applicationButton.textContent = "Submitting Application...";
 
             showMessage(
-                "Please wait while we submit your application.",
+                "Please wait while we process your application.",
                 "success"
             );
 
-        });
 
+            // Warn the applicant if no response arrives
+            confirmationTimer = setTimeout(() => {
 
-        // Listen for the Google Apps Script response
-        applicationFrame.addEventListener("load", () => {
+                showMessage(
+                    "We haven't received confirmation yet. Please contact SOKO.KE before trying to submit again.",
+                    "error"
+                );
 
-            if (!submissionStarted) {
-                return;
-            }
-
-            submissionStarted = false;
-            isSubmitting = false;
-
-            applicationButton.disabled = false;
-
-            applicationButton.innerHTML =
-                'Submit Application <span>→</span>';
-
-            /*
-             * An iframe load event only confirms that a response
-             * loaded. It does not prove that Google Apps Script
-             * successfully saved the application.
-             *
-             * We therefore avoid displaying a false success message.
-             */
-
-            showMessage(
-                "Your submission has been sent. If you do not receive confirmation, please contact SOKO.KE.",
-                "success"
-            );
-
-            applicationForm.reset();
+            }, 45000);
 
         });
 
