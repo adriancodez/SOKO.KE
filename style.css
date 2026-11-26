@@ -58,7 +58,10 @@ a {
     text-decoration: none;
 }
 
-button {
+button,
+input,
+select,
+textarea {
     font: inherit;
 }
 
@@ -100,6 +103,7 @@ button {
     font-size: 19px;
     font-weight: 800;
     letter-spacing: 1px;
+    flex-shrink: 0;
 }
 
 .logo img {
@@ -111,12 +115,12 @@ button {
 .nav-links {
     display: flex;
     align-items: center;
-    gap: 30px;
+    gap: 22px;
 }
 
 .nav-links a {
     color: var(--forest);
-    font-size: 13px;
+    font-size: 12px;
     font-weight: 600;
     transition: color 0.3s ease;
 }
@@ -131,6 +135,7 @@ button {
     color: var(--white);
     border-radius: 50px;
     transition: all 0.3s ease;
+    white-space: nowrap;
 }
 
 .nav-links .nav-button:hover {
@@ -182,7 +187,9 @@ button {
 .primary-button {
     background: var(--lime);
     color: var(--forest-dark);
+    border: none;
     box-shadow: 0 7px 20px rgba(199, 239, 99, 0.16);
+    cursor: pointer;
 }
 
 .primary-button:hover {
@@ -719,7 +726,236 @@ button {
 
 
 /* =========================================
-   13. CONTACT SECTION
+   13. OPPORTUNITIES SECTION
+========================================= */
+
+.opportunities-section {
+    position: relative;
+    overflow: hidden;
+    background: #edf2e9;
+}
+
+.opportunities-section .section-heading {
+    max-width: 760px;
+}
+
+.opportunities-content {
+    display: grid;
+    grid-template-columns: 0.85fr 1.15fr;
+    align-items: start;
+    gap: 55px;
+}
+
+
+/* LEFT SIDE */
+
+.opportunities-info {
+    padding: 30px 0;
+}
+
+.opportunities-info h3 {
+    max-width: 400px;
+    margin-bottom: 20px;
+    color: var(--forest);
+    font-size: clamp(26px, 3vw, 35px);
+    line-height: 1.2;
+    letter-spacing: -1px;
+}
+
+.opportunities-info > p {
+    margin-bottom: 18px;
+    color: var(--muted);
+    font-size: 15px;
+}
+
+.opportunity-points {
+    display: grid;
+    gap: 20px;
+    margin-top: 35px;
+}
+
+.opportunity-points > div {
+    display: flex;
+    align-items: center;
+    gap: 17px;
+}
+
+.opportunity-points span {
+    width: 42px;
+    height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    background: var(--forest);
+    color: var(--lime);
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.opportunity-points p {
+    color: var(--text);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+
+/* APPLICATION FORM CONTAINER */
+
+.application-form-container {
+    padding: 38px;
+    background: var(--white);
+    border: 1px solid rgba(16, 60, 45, 0.08);
+    border-radius: 22px;
+    box-shadow: var(--shadow);
+}
+
+.form-heading {
+    margin-bottom: 30px;
+}
+
+.form-heading .section-label {
+    margin-bottom: 10px;
+}
+
+.form-heading h3 {
+    margin-bottom: 8px;
+    color: var(--forest);
+    font-size: 26px;
+    line-height: 1.3;
+}
+
+.form-heading p:last-child {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+
+/* FORM LAYOUT */
+
+#opportunityForm {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+}
+
+.form-group label {
+    color: var(--forest);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 14px 15px;
+    background: #f8faf6;
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    outline: none;
+    font-size: 13px;
+    transition: all 0.25s ease;
+}
+
+.form-group input,
+.form-group select {
+    min-height: 49px;
+}
+
+.form-group textarea {
+    min-height: 130px;
+    resize: vertical;
+    line-height: 1.6;
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+    color: #9aa79f;
+}
+
+.form-group select {
+    cursor: pointer;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    background: var(--white);
+    border-color: var(--green);
+    box-shadow: 0 0 0 3px rgba(23, 107, 74, 0.10);
+}
+
+.form-group small {
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+
+/* SUBMIT BUTTON */
+
+#applicationSubmit {
+    width: 100%;
+    min-height: 52px;
+    margin-top: 5px;
+    font-size: 14px;
+}
+
+#applicationSubmit:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+    transform: none;
+}
+
+
+/* FORM STATUS MESSAGE */
+
+.form-message {
+    display: none;
+    padding: 12px 15px;
+    border-radius: 9px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.form-message.success {
+    display: block;
+    background: var(--green-light);
+    color: var(--forest);
+}
+
+.form-message.error {
+    display: block;
+    background: #fce9e7;
+    color: #a83225;
+}
+
+
+/* HIDDEN RESPONSE FRAME */
+
+#applicationResponse {
+    display: none;
+}
+
+
+/* =========================================
+   14. CONTACT SECTION
 ========================================= */
 
 .contact-section {
@@ -759,7 +995,7 @@ button {
 
 
 /* =========================================
-   14. FOOTER
+   15. FOOTER
 ========================================= */
 
 .footer {
@@ -810,7 +1046,7 @@ button {
 
 
 /* =========================================
-   15. RESPONSIVE DESIGN
+   16. RESPONSIVE DESIGN
 ========================================= */
 
 
@@ -819,11 +1055,11 @@ button {
 @media (max-width: 1050px) {
 
     .nav-links {
-        gap: 18px;
+        gap: 14px;
     }
 
     .nav-links a {
-        font-size: 12px;
+        font-size: 11px;
     }
 
     .hero-layout {
@@ -837,12 +1073,20 @@ button {
     .product-card {
         min-height: 290px;
     }
+
+    .opportunities-content {
+        gap: 30px;
+    }
+
+    .application-form-container {
+        padding: 28px;
+    }
 }
 
 
 /* Tablets and mobile navigation */
 
-@media (max-width: 768px) {
+@media (max-width: 850px) {
 
     .section {
         padding: 75px 0;
@@ -922,6 +1166,23 @@ button {
     .innovation-content {
         grid-template-columns: 1fr;
         gap: 30px;
+    }
+
+    .opportunities-content {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+    .opportunities-info {
+        padding: 0;
+    }
+
+    .opportunities-info h3 {
+        max-width: 600px;
+    }
+
+    .application-form-container {
+        width: 100%;
     }
 
     .footer-content {
@@ -1032,6 +1293,30 @@ button {
         font-size: 38px;
     }
 
+    .opportunities-info h3 {
+        font-size: 28px;
+    }
+
+    .application-form-container {
+        padding: 22px 17px;
+        border-radius: 16px;
+    }
+
+    .form-heading h3 {
+        font-size: 23px;
+    }
+
+    .form-row {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+        font-size: 14px;
+    }
+
     .contact-content h2 {
         font-size: 35px;
     }
@@ -1042,10 +1327,15 @@ button {
 }
 
 
-/* ACCESSIBILITY */
+/* =========================================
+   17. ACCESSIBILITY
+========================================= */
 
 a:focus-visible,
-button:focus-visible {
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
     outline: 3px solid var(--lime);
     outline-offset: 4px;
 }
