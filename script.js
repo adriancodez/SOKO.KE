@@ -1,8 +1,8 @@
 
-// =========================================
+// =============================================
 // SOKO.KE
 // MAIN WEBSITE JAVASCRIPT
-// =========================================
+// =============================================
 
 document.addEventListener("DOMContentLoaded", () => {
 
@@ -12,46 +12,79 @@ document.addEventListener("DOMContentLoaded", () => {
     // =====================================
 
     const menuButton = document.querySelector(".menu-toggle");
-    const navigation = document.querySelector(".nav-links");
+
+    // Homepage uses .main-nav.
+    // Product pages use .nav-links.
+    const navigation = document.querySelector(
+        ".main-nav, .nav-links"
+    );
 
     if (menuButton && navigation) {
 
-        const navigationLinks = navigation.querySelectorAll("a");
+        const navigationLinks =
+            navigation.querySelectorAll("a");
 
         function closeNavigation() {
+
             navigation.classList.remove("active");
-            menuButton.setAttribute("aria-expanded", "false");
+
+            menuButton.setAttribute(
+                "aria-expanded",
+                "false"
+            );
+
         }
+
 
         menuButton.addEventListener("click", () => {
 
-            const isOpen = navigation.classList.toggle("active");
+            const isOpen =
+                navigation.classList.toggle("active");
 
-            menuButton.setAttribute("aria-expanded", String(isOpen));
+            menuButton.setAttribute(
+                "aria-expanded",
+                String(isOpen)
+            );
 
         });
 
+
+        // Close menu after selecting a link.
         navigationLinks.forEach((link) => {
 
             link.addEventListener("click", closeNavigation);
 
         });
 
+
+        // Close menu when clicking outside.
         document.addEventListener("click", (event) => {
 
-            const clickedInsideMenu = navigation.contains(event.target);
-            const clickedMenuButton = menuButton.contains(event.target);
+            const clickedInsideMenu =
+                navigation.contains(event.target);
 
-            if (!clickedInsideMenu && !clickedMenuButton) {
+            const clickedMenuButton =
+                menuButton.contains(event.target);
+
+            if (
+                !clickedInsideMenu &&
+                !clickedMenuButton
+            ) {
+
                 closeNavigation();
+
             }
 
         });
 
+
+        // Close menu using Escape.
         document.addEventListener("keydown", (event) => {
 
             if (event.key === "Escape") {
+
                 closeNavigation();
+
             }
 
         });
@@ -69,7 +102,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
     yearElements.forEach((element) => {
 
-        element.textContent = new Date().getFullYear();
+        element.textContent =
+            new Date().getFullYear();
 
     });
 
@@ -78,37 +112,73 @@ document.addEventListener("DOMContentLoaded", () => {
     // 3. SMOOTH SCROLLING
     // =====================================
 
-    const pageLinks = document.querySelectorAll('a[href*="#"]');
+    const pageLinks = document.querySelectorAll(
+        'a[href*="#"]'
+    );
 
     pageLinks.forEach((link) => {
 
         link.addEventListener("click", (event) => {
 
-            const url = new URL(link.href, window.location.href);
+            let url;
 
-            // Only handle links pointing to the current page.
-            if (url.pathname !== window.location.pathname) {
+            try {
+
+                url = new URL(
+                    link.href,
+                    window.location.href
+                );
+
+            } catch (error) {
+
                 return;
+
             }
+
+
+            // Only handle links pointing to this page.
+            if (
+                url.origin !== window.location.origin ||
+                url.pathname !== window.location.pathname
+            ) {
+
+                return;
+
+            }
+
 
             if (!url.hash || url.hash === "#") {
+
                 return;
+
             }
 
-            const targetId = decodeURIComponent(url.hash.substring(1));
-            const targetSection = document.getElementById(targetId);
+
+            const targetId = decodeURIComponent(
+                url.hash.substring(1)
+            );
+
+            const targetSection =
+                document.getElementById(targetId);
+
 
             if (targetSection) {
 
                 event.preventDefault();
 
                 targetSection.scrollIntoView({
+
                     behavior: "smooth",
+
                     block: "start"
+
                 });
 
-                // Update the address bar without an abrupt jump.
-                history.replaceState(null, "", url.hash);
+                history.replaceState(
+                    null,
+                    "",
+                    url.hash
+                );
 
             }
 
@@ -125,16 +195,20 @@ document.addEventListener("DOMContentLoaded", () => {
         document.getElementById("opportunityForm") ||
         document.getElementById("applicationForm");
 
+
     const applicationFrame =
         document.getElementById("applicationResponse");
 
+
     const applicationButton =
         document.getElementById("applicationSubmit") ||
-        document.querySelector(".form-submit");
+        applicationForm?.querySelector(".form-submit");
+
 
     const applicationMessage =
         document.getElementById("applicationMessage") ||
         document.getElementById("formMessage");
+
 
     if (
         applicationForm &&
@@ -144,45 +218,85 @@ document.addEventListener("DOMContentLoaded", () => {
     ) {
 
         let isSubmitting = false;
+
         let confirmationTimer;
 
-        const originalButtonText = applicationButton.innerHTML;
+        const originalButtonText =
+            applicationButton.innerHTML;
 
+
+        // ---------------------------------
         // Display application feedback.
+        // ---------------------------------
+
         function showMessage(message, type) {
 
             applicationMessage.textContent = message;
-            applicationMessage.className = `form-message ${type}`;
+
+            applicationMessage.className =
+                `form-message ${type}`;
 
         }
 
-        // Restore the application button.
+
+        // ---------------------------------
+        // Restore submit button.
+        // ---------------------------------
+
         function restoreButton() {
 
             applicationButton.disabled = false;
-            applicationButton.innerHTML = originalButtonText;
+
+            applicationButton.innerHTML =
+                originalButtonText;
 
         }
 
-        // Listen for the actual Apps Script response.
+
+        // ---------------------------------
+        // Listen for Google Apps Script.
+        // ---------------------------------
+
         window.addEventListener("message", (event) => {
 
-            if (event.source !== applicationFrame.contentWindow) {
+            const trustedGoogleOrigin =
+                event.origin === "https://script.google.com" ||
+                event.origin.endsWith(".googleusercontent.com");
+
+
+            // Accept either the direct iframe or
+            // a nested Google Apps Script iframe.
+            if (
+                event.source !== applicationFrame.contentWindow &&
+                !trustedGoogleOrigin
+            ) {
+
                 return;
+
             }
+
 
             const response = event.data;
 
+
+            // Check response type.
             if (
                 !response ||
                 response.type !== "SOKO_APPLICATION_RESULT"
             ) {
+
                 return;
+
             }
 
+
+            // Ignore unexpected responses.
             if (!isSubmitting) {
+
                 return;
+
             }
+
 
             clearTimeout(confirmationTimer);
 
@@ -190,20 +304,31 @@ document.addEventListener("DOMContentLoaded", () => {
 
             restoreButton();
 
+
+            // Successful submission.
             if (response.success) {
 
                 showMessage(
-                    response.message || "Your application was submitted successfully.",
+
+                    response.message ||
+                    "Your application has been received successfully!",
+
                     "success"
+
                 );
 
                 applicationForm.reset();
 
             } else {
 
+                // Application validation or processing error.
                 showMessage(
-                    response.message || "Something went wrong. Please try again.",
+
+                    response.message ||
+                    "Something went wrong. Please try again.",
+
                     "error"
+
                 );
 
             }
@@ -211,9 +336,14 @@ document.addEventListener("DOMContentLoaded", () => {
         });
 
 
+        // ---------------------------------
         // Handle application submission.
+        // ---------------------------------
+
         applicationForm.addEventListener("submit", (event) => {
 
+
+            // Prevent duplicate submissions.
             if (isSubmitting) {
 
                 event.preventDefault();
@@ -222,23 +352,37 @@ document.addEventListener("DOMContentLoaded", () => {
 
             }
 
+
+            // Check required fields.
             if (!applicationForm.checkValidity()) {
+
                 return;
+
             }
+
 
             isSubmitting = true;
 
+
             applicationButton.disabled = true;
 
-            applicationButton.textContent = "Submitting Application...";
+            applicationButton.textContent =
+                "Submitting Application...";
+
 
             showMessage(
+
                 "Please wait while we process your application.",
+
                 "success"
+
             );
 
 
-            // Warn the applicant if no response arrives.
+            // ---------------------------------
+            // Confirmation timeout.
+            // ---------------------------------
+
             confirmationTimer = setTimeout(() => {
 
                 isSubmitting = false;
@@ -246,11 +390,14 @@ document.addEventListener("DOMContentLoaded", () => {
                 restoreButton();
 
                 showMessage(
-                    "We haven't received confirmation yet. Please contact SOKO.KE before trying to submit again.",
+
+                    "We haven't received confirmation yet. Your application may still have been submitted. Please check with SOKO.KE before submitting again.",
+
                     "error"
+
                 );
 
-            }, 45000);
+            }, 60000);
 
         });
 
@@ -258,7 +405,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
     // =====================================
-    // 5. GENERAL IMAGE FALLBACK
+    // 5. GENERAL IMAGE ERROR HANDLING
     // =====================================
 
     const images = document.querySelectorAll("img");
