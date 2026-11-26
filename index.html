@@ -8,14 +8,14 @@
 
     <title>SOKO.KE | Technology Built Around Kenya</title>
 
-    <meta name="description" content="SOKO.KE brings together innovative digital solutions in mobility, payments, marketplaces and energy, built around Kenya.">
-
-    <meta name="theme-color" content="#103c2d">
+    <meta name="description"
+        content="SOKO.KE brings together innovative digital solutions in mobility, payments, marketplaces and energy, built around Kenya.">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
 
     <link rel="stylesheet" href="style.css">
 </head>
@@ -23,35 +23,30 @@
 <body>
 
     <!-- HEADER -->
-    <header class="header">
+
+    <header class="site-header">
         <div class="container nav-container">
 
-            <a href="#home" class="logo">
-                <img src="images/soko-logo.jpg" alt="SOKO.KE logo">
+            <a href="index.html" class="logo">
+                <img src="images/soko-logo.jpg" alt="SOKO.KE Logo">
                 <span>SOKO.KE</span>
             </a>
 
-            <button
-                class="menu-toggle"
-                aria-label="Toggle navigation"
-                aria-expanded="false"
-                aria-controls="nav-links"
-                type="button"
-            >
-                <span></span>
-                <span></span>
-                <span></span>
-            </button>
-
-            <nav class="nav-links" id="nav-links">
+            <nav class="main-nav">
                 <a href="#home">Home</a>
                 <a href="#about">About Us</a>
                 <a href="#products">Our Products</a>
                 <a href="#innovation">Innovation</a>
                 <a href="#partnerships">Partnerships</a>
                 <a href="#opportunities">Opportunities</a>
-                <a href="#contact" class="nav-button">Get in Touch</a>
+                <a href="#contact" class="nav-contact">Get in Touch</a>
             </nav>
+
+            <button class="menu-toggle" aria-label="Open navigation menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
 
         </div>
     </header>
@@ -60,147 +55,92 @@
     <main>
 
         <!-- HERO SECTION -->
+
         <section class="hero" id="home">
 
-            <div class="hero-overlay"></div>
+            <div class="hero-background"></div>
 
             <div class="container hero-container">
 
-                <div class="hero-layout">
+                <div class="hero-content">
 
-                    <div class="hero-content">
+                    <p class="eyebrow">
+                        <span class="status-dot"></span>
+                        TECHNOLOGY BUILT AROUND KENYA
+                    </p>
 
-                        <p class="section-label">
-                            <span class="status-dot"></span>
-                            BUILT FOR KENYANS
-                        </p>
+                    <h1>
+                        Connecting ideas.<br>
+                        Creating <span>possibilities.</span>
+                    </h1>
 
-                        <h1>
-                            Technology built
-                            around <span>Kenya.</span>
-                        </h1>
+                    <p class="hero-description">
+                        SOKO.KE is building an ecosystem of digital solutions
+                        designed to connect people, businesses and opportunities
+                        through technology.
+                    </p>
 
-                        <p class="hero-description">
-                            SOKO.KE brings together innovative digital
-                            solutions designed to simplify everyday life,
-                            create opportunities and connect communities
-                            across Kenya.
-                        </p>
-
-                        <div class="hero-buttons">
-
-                            <a href="#products" class="primary-button">
-                                Explore Our Products <span>→</span>
-                            </a>
-
-                            <a href="#about" class="secondary-button">
-                                Discover SOKO.KE
-                            </a>
-
-                        </div>
-
-                        <div class="hero-note">
-                            <span class="hero-note-line"></span>
-                            TECHNOLOGY. PEOPLE. KENYA.
-                        </div>
-
-                    </div>
-
-
-                    <!-- SOKO ECOSYSTEM PANEL -->
-                    <div class="ecosystem-panel">
-
-                        <div class="ecosystem-heading">
-
-                            <div>
-                                <span class="ecosystem-label">
-                                    THE SOKO ECOSYSTEM
-                                </span>
-
-                                <h2>One vision. Four solutions.</h2>
-                            </div>
-
-                            <span class="ecosystem-indicator"></span>
-
-                        </div>
-
-
-                        <a href="products/transit.html" class="ecosystem-item">
-
-                            <img src="images/soko-transit-logo.jpg" alt="Soko Transit logo">
-
-                            <div class="ecosystem-item-text">
-                                <h3>Soko Transit</h3>
-                                <p>Smarter mobility</p>
-                            </div>
-
-                            <span class="ecosystem-arrow">↗</span>
-
+                    <div class="hero-buttons">
+                        <a href="#products" class="btn btn-primary">
+                            Explore Our Products
                         </a>
 
-
-                        <a href="products/pay.html" class="ecosystem-item">
-
-                            <img src="images/soko-pay-logo.jpg" alt="Soko Pay logo">
-
-                            <div class="ecosystem-item-text">
-                                <h3>Soko Pay</h3>
-                                <p>Digital payments</p>
-                            </div>
-
-                            <span class="ecosystem-arrow">↗</span>
-
+                        <a href="#about" class="btn btn-outline">
+                            Discover SOKO.KE
                         </a>
-
-
-                        <a href="products/hub.html" class="ecosystem-item">
-
-                            <img src="images/soko-hub-logo.jpg" alt="Soko Hub logo">
-
-                            <div class="ecosystem-item-text">
-                                <h3>Soko Hub</h3>
-                                <p>Connected marketplace</p>
-                            </div>
-
-                            <span class="ecosystem-arrow">↗</span>
-
-                        </a>
-
-
-                        <a href="products/energy.html" class="ecosystem-item">
-
-                            <img src="images/soko-energy-logo.jpg" alt="Soko Energy logo">
-
-                            <div class="ecosystem-item-text">
-                                <h3>Soko Energy</h3>
-                                <p>Smarter energy solutions</p>
-                            </div>
-
-                            <span class="ecosystem-arrow">↗</span>
-
-                        </a>
-
-
-                        <div class="ecosystem-footer">
-                            <span>CONNECTED BY INNOVATION</span>
-                            <span>KENYA <span class="kenya-star">✳</span></span>
-                        </div>
-
                     </div>
 
                 </div>
 
 
-                <!-- HERO KEYWORD STRIP -->
-                <div class="hero-bottom-strip">
+                <!-- SOKO ECOSYSTEM PANEL -->
 
-                    <span>PEOPLE FIRST</span>
-                    <span class="strip-dot"></span>
-                    <span>LOCAL INNOVATION</span>
-                    <span class="strip-dot"></span>
-                    <span>DIGITAL SOLUTIONS</span>
-                    <span class="strip-dot"></span>
-                    <span>GLOBAL THINKING</span>
+                <div class="ecosystem-panel">
+
+                    <div class="ecosystem-heading">
+                        <span>THE SOKO ECOSYSTEM</span>
+                        <span class="ecosystem-line"></span>
+                    </div>
+
+                    <div class="ecosystem-grid">
+
+                        <a href="products/transit.html" class="ecosystem-item">
+                            <img src="images/soko-transit-logo.jpg" alt="Soko Transit">
+                            <div>
+                                <h3>Soko Transit</h3>
+                                <p>Mobility solutions</p>
+                            </div>
+                            <span class="ecosystem-arrow">↗</span>
+                        </a>
+
+                        <a href="products/pay.html" class="ecosystem-item">
+                            <img src="images/soko-pay-logo.jpg" alt="Soko Pay">
+                            <div>
+                                <h3>Soko Pay</h3>
+                                <p>Digital payments</p>
+                            </div>
+                            <span class="ecosystem-arrow">↗</span>
+                        </a>
+
+                        <a href="products/hub.html" class="ecosystem-item">
+                            <img src="images/soko-hub-logo.jpg" alt="Soko Hub">
+                            <div>
+                                <h3>Soko Hub</h3>
+                                <p>Digital marketplace</p>
+                            </div>
+                            <span class="ecosystem-arrow">↗</span>
+                        </a>
+
+                        <a href="products/energy.html" class="ecosystem-item">
+                            <img src="images/soko-energy-logo.jpg" alt="Soko Energy">
+                            <div>
+                                <h3>Soko Energy</h3>
+                                <p>Energy solutions</p>
+                            </div>
+                            <span class="ecosystem-arrow">↗</span>
+                        </a>
+
+                    </div>
 
                 </div>
 
@@ -209,73 +149,64 @@
         </section>
 
 
-        <!-- ABOUT SECTION -->
-        <section class="section about-section" id="about">
+        <!-- ABOUT US -->
+
+        <section class="about-section section-padding" id="about">
 
             <div class="container">
 
                 <div class="section-heading">
+                    <p class="eyebrow">WHO WE ARE</p>
 
-                    <p class="section-label">WHO WE ARE</p>
-
-                    <h2>Building technology for everyday life.</h2>
+                    <h2>
+                        One ecosystem.<br>
+                        <span>Multiple possibilities.</span>
+                    </h2>
 
                     <p>
-                        SOKO.KE is a Kenyan technology initiative focused
-                        on developing practical digital solutions for
-                        everyday needs. Through our connected platforms,
-                        we aim to make essential services more accessible,
-                        convenient and efficient.
+                        SOKO.KE brings together technology-driven platforms
+                        that aim to make everyday experiences simpler,
+                        more connected and more accessible.
                     </p>
-
                 </div>
-
 
                 <div class="about-grid">
 
-                    <article class="about-card">
-
-                        <span class="card-icon">01</span>
+                    <div class="about-main">
+                        <span class="about-number">01</span>
 
                         <h3>Our Vision</h3>
 
                         <p>
-                            To contribute to a connected and innovative
-                            Kenya where technology creates opportunities
-                            for everyone.
+                            To build a connected digital ecosystem that
+                            contributes to a more accessible, efficient
+                            and opportunity-driven future.
                         </p>
+                    </div>
 
-                    </article>
-
-
-                    <article class="about-card">
-
-                        <span class="card-icon">02</span>
+                    <div class="about-card">
+                        <span class="about-number">02</span>
 
                         <h3>Our Mission</h3>
 
                         <p>
-                            To develop accessible technology solutions
-                            that solve real problems and improve everyday
-                            experiences.
+                            To develop practical technology solutions
+                            that respond to real needs and create
+                            meaningful value for people and businesses.
                         </p>
+                    </div>
 
-                    </article>
-
-
-                    <article class="about-card">
-
-                        <span class="card-icon">03</span>
+                    <div class="about-card">
+                        <span class="about-number">03</span>
 
                         <h3>Our Philosophy</h3>
 
                         <p>
-                            People, Reimagination and Think Global,
-                            Live Local guide how we approach innovation
-                            and develop our platforms.
+                            We believe technology should connect people,
+                            open opportunities and make everyday
+                            activities work better.
                         </p>
-
-                    </article>
+                    </div>
 
                 </div>
 
@@ -284,142 +215,132 @@
         </section>
 
 
-        <!-- PRODUCTS SECTION -->
-        <section class="section products-section" id="products">
+        <!-- OUR PRODUCTS -->
+
+        <section class="products-section section-padding" id="products">
 
             <div class="container">
 
-                <div class="section-heading centered-heading">
+                <div class="section-heading section-heading-center">
+                    <p class="eyebrow">THE ECOSYSTEM</p>
 
-                    <p class="section-label">OUR ECOSYSTEM</p>
-
-                    <h2>Four platforms. One connected vision.</h2>
+                    <h2>
+                        Meet the <span>SOKO.KE</span> platforms
+                    </h2>
 
                     <p>
-                        Each SOKO platform focuses on a different part
-                        of everyday life, working towards a more
-                        connected and convenient experience.
+                        Four platforms. Different solutions.
+                        One connected vision.
                     </p>
-
                 </div>
 
 
                 <div class="products-grid">
 
                     <!-- SOKO TRANSIT -->
-                    <article class="product-card transit">
 
-                        <div class="product-card-top">
+                    <article class="product-card">
 
-                            <img
-                                src="images/soko-transit-logo.jpg"
-                                alt="Soko Transit logo"
-                                class="product-logo"
-                            >
-
-                            <span class="product-number">01 / MOBILITY</span>
-
+                        <div class="product-image">
+                            <img src="images/soko-transit-logo.jpg"
+                                alt="Soko Transit logo">
                         </div>
 
-                        <h3>Soko Transit</h3>
+                        <div class="product-content">
+                            <span class="product-category">MOBILITY</span>
 
-                        <p>
-                            Smarter mobility for a connected Kenya.
-                            Reimagining how people move and access
-                            transport services.
-                        </p>
+                            <h3>Soko Transit</h3>
 
-                        <a href="products/transit.html" class="product-link">
-                            Explore Soko Transit <span>→</span>
-                        </a>
+                            <p>
+                                Exploring smarter ways to connect people
+                                with transport and mobility solutions.
+                            </p>
+
+                            <a href="products/transit.html" class="text-link">
+                                Explore Soko Transit <span>↗</span>
+                            </a>
+                        </div>
 
                     </article>
 
 
                     <!-- SOKO PAY -->
-                    <article class="product-card pay">
 
-                        <div class="product-card-top">
+                    <article class="product-card">
 
-                            <img
-                                src="images/soko-pay-logo.jpg"
-                                alt="Soko Pay logo"
-                                class="product-logo"
-                            >
-
-                            <span class="product-number">02 / PAYMENTS</span>
-
+                        <div class="product-image">
+                            <img src="images/soko-pay-logo.jpg"
+                                alt="Soko Pay logo">
                         </div>
 
-                        <h3>Soko Pay</h3>
+                        <div class="product-content">
+                            <span class="product-category">PAYMENTS</span>
 
-                        <p>
-                            Simpler transactions and greater convenience
-                            through accessible digital payment solutions.
-                        </p>
+                            <h3>Soko Pay</h3>
 
-                        <a href="products/pay.html" class="product-link">
-                            Explore Soko Pay <span>→</span>
-                        </a>
+                            <p>
+                                Exploring accessible digital payment
+                                solutions for individuals and businesses.
+                            </p>
+
+                            <a href="products/pay.html" class="text-link">
+                                Explore Soko Pay <span>↗</span>
+                            </a>
+                        </div>
 
                     </article>
 
 
                     <!-- SOKO HUB -->
-                    <article class="product-card hub">
 
-                        <div class="product-card-top">
+                    <article class="product-card">
 
-                            <img
-                                src="images/soko-hub-logo.jpg"
-                                alt="Soko Hub logo"
-                                class="product-logo"
-                            >
-
-                            <span class="product-number">03 / MARKETPLACE</span>
-
+                        <div class="product-image">
+                            <img src="images/soko-hub-logo.jpg"
+                                alt="Soko Hub logo">
                         </div>
 
-                        <h3>Soko Hub</h3>
+                        <div class="product-content">
+                            <span class="product-category">MARKETPLACE</span>
 
-                        <p>
-                            Connecting buyers, sellers and communities
-                            through a modern marketplace.
-                        </p>
+                            <h3>Soko Hub</h3>
 
-                        <a href="products/hub.html" class="product-link">
-                            Explore Soko Hub <span>→</span>
-                        </a>
+                            <p>
+                                Bringing buyers, sellers and businesses
+                                closer through a digital marketplace.
+                            </p>
+
+                            <a href="products/hub.html" class="text-link">
+                                Explore Soko Hub <span>↗</span>
+                            </a>
+                        </div>
 
                     </article>
 
 
                     <!-- SOKO ENERGY -->
-                    <article class="product-card energy">
 
-                        <div class="product-card-top">
+                    <article class="product-card">
 
-                            <img
-                                src="images/soko-energy-logo.jpg"
-                                alt="Soko Energy logo"
-                                class="product-logo"
-                            >
-
-                            <span class="product-number">04 / ENERGY</span>
-
+                        <div class="product-image">
+                            <img src="images/soko-energy-logo.jpg"
+                                alt="Soko Energy logo">
                         </div>
 
-                        <h3>Soko Energy</h3>
+                        <div class="product-content">
+                            <span class="product-category">ENERGY</span>
 
-                        <p>
-                            Cleaner, greener and smarter energy solutions,
-                            including electric mobility and innovative
-                            energy services.
-                        </p>
+                            <h3>Soko Energy</h3>
 
-                        <a href="products/energy.html" class="product-link">
-                            Explore Soko Energy <span>→</span>
-                        </a>
+                            <p>
+                                Exploring solutions that support access
+                                to reliable and sustainable energy.
+                            </p>
+
+                            <a href="products/energy.html" class="text-link">
+                                Explore Soko Energy <span>↗</span>
+                            </a>
+                        </div>
 
                     </article>
 
@@ -430,37 +351,77 @@
         </section>
 
 
-        <!-- INNOVATION SECTION -->
-        <section class="section innovation-section" id="innovation">
+        <!-- INNOVATION -->
 
-            <div class="container innovation-content">
+        <section class="innovation-section section-padding" id="innovation">
 
-                <div class="innovation-heading">
+            <div class="container innovation-grid">
 
-                    <p class="section-label">THINKING AHEAD</p>
+                <div class="innovation-content">
 
-                    <h2>Innovation with purpose.</h2>
+                    <p class="eyebrow">THINKING AHEAD</p>
+
+                    <h2>
+                        Innovation with<br>
+                        <span>purpose.</span>
+                    </h2>
+
+                    <p>
+                        We see technology as a tool for solving everyday
+                        challenges. Our focus is on developing ideas and
+                        digital platforms that respond to the changing
+                        needs of people, businesses and communities.
+                    </p>
+
+                    <a href="#contact" class="btn btn-primary">
+                        Connect With Us
+                    </a>
 
                 </div>
 
+                <div class="innovation-visual">
 
-                <div class="innovation-text">
+                    <div class="innovation-visual-inner">
+                        <span class="innovation-symbol">S.</span>
+                        <p>Ideas into solutions.</p>
+                        <span class="innovation-small-text">
+                            BUILT AROUND KENYA
+                        </span>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- PARTNERSHIPS -->
+
+        <section class="partnerships-section section-padding" id="partnerships">
+
+            <div class="container partnerships-grid">
+
+                <div>
+                    <p class="eyebrow">GROW WITH US</p>
+
+                    <h2>
+                        Better things happen<br>
+                        <span>when we connect.</span>
+                    </h2>
+                </div>
+
+                <div class="partnerships-content">
 
                     <p>
-                        We believe technology should do more than
-                        introduce something new. It should make a
-                        meaningful difference in people's lives.
+                        We welcome conversations with organisations,
+                        businesses, innovators and individuals who share
+                        an interest in building practical technology
+                        solutions and creating new opportunities.
                     </p>
 
-                    <p>
-                        Our approach is centred on understanding local
-                        needs, reimagining existing experiences and
-                        developing solutions with the potential to
-                        grow beyond borders.
-                    </p>
-
-                    <a href="#contact" class="light-button">
-                        Let's Build Together <span>→</span>
+                    <a href="#contact" class="btn btn-outline">
+                        Discuss a Partnership
                     </a>
 
                 </div>
@@ -470,406 +431,238 @@
         </section>
 
 
-        <!-- PARTNERSHIPS SECTION -->
-        <section class="section partnerships-section" id="partnerships">
+        <!-- SOKO.KE BRAND SHOWCASE -->
+
+        <section class="brand-showcase section-padding">
 
             <div class="container">
 
-                <div class="section-heading">
+                <div class="section-heading section-heading-center">
+                    <p class="eyebrow">DISCOVER SOKO.KE</p>
 
-                    <p class="section-label">WORK WITH US</p>
-
-                    <h2>Growing through partnerships.</h2>
+                    <h2>
+                        Get to know <span>our vision.</span>
+                    </h2>
 
                     <p>
-                        We believe meaningful progress happens when
-                        people and organisations work together.
-                        We welcome opportunities to collaborate with
-                        businesses, innovators and partners who share
-                        our vision.
+                        Explore the SOKO.KE brand and stay connected
+                        with our growing ecosystem.
                     </p>
-
                 </div>
 
-                <a href="#contact" class="primary-button">
-                    Explore Partnerships <span>→</span>
-                </a>
+
+                <div class="brand-showcase-grid">
+
+                    <div class="brand-poster">
+                        <img src="images/soko-ke-poster.jpg"
+                            alt="SOKO.KE company poster">
+
+                        <div class="poster-caption">
+                            <span>THE SOKO.KE STORY</span>
+                            <p>Technology built around Kenya.</p>
+                        </div>
+                    </div>
+
+
+                    <div class="brand-qr">
+
+                        <div class="qr-image">
+                            <img src="images/soko-ke-qr.png"
+                                alt="Scan the SOKO.KE website QR code">
+                        </div>
+
+                        <div class="qr-content">
+                            <span class="product-category">STAY CONNECTED</span>
+
+                            <h3>Explore SOKO.KE</h3>
+
+                            <p>
+                                Scan the QR code to visit our website
+                                and discover the platforms within
+                                the SOKO.KE ecosystem.
+                            </p>
+                        </div>
+
+                    </div>
+
+                </div>
 
             </div>
 
         </section>
 
 
-        <!-- OPPORTUNITIES SECTION -->
-        <section class="section opportunities-section" id="opportunities">
+        <!-- OPPORTUNITIES -->
 
-            <div class="container">
+        <section class="opportunities-section section-padding" id="opportunities">
 
-                <div class="section-heading">
-
-                    <p class="section-label">GROW WITH SOKO.KE</p>
-
-                    <h2>Be part of what we're building.</h2>
-
-                    <p>
-                        We're always interested in connecting with
-                        talented, creative and motivated people.
-                        Whether your interests are in technology,
-                        business, operations or innovation, we'd love
-                        to hear from you.
-                    </p>
-
-                </div>
-
+            <div class="container opportunities-grid">
 
                 <div class="opportunities-content">
 
+                    <p class="eyebrow">BE PART OF THE JOURNEY</p>
 
-                    <!-- OPPORTUNITIES INTRODUCTION -->
-                    <div class="opportunities-info">
+                    <h2>
+                        Your next opportunity<br>
+                        starts <span>here.</span>
+                    </h2>
 
-                        <h3>Bring your ideas. Make an impact.</h3>
+                    <p>
+                        We welcome individuals who are interested in
+                        learning, growing and contributing to the
+                        SOKO.KE ecosystem.
+                    </p>
 
-                        <p>
-                            SOKO.KE welcomes individuals who are
-                            passionate about innovation and creating
-                            solutions that make a difference.
-                        </p>
+                    <p>
+                        Submit your application using the form.
+                        Our team will review applications and
+                        communicate with applicants directly.
+                    </p>
 
-                        <p>
-                            Submit your details and tell us how you
-                            would like to contribute to our growing
-                            ecosystem.
-                        </p>
-
-
-                        <div class="opportunity-points">
-
-                            <div>
-                                <span>01</span>
-
-                                <p>
-                                    Explore opportunities across our
-                                    four platforms.
-                                </p>
-                            </div>
+                </div>
 
 
-                            <div>
-                                <span>02</span>
+                <div class="application-form-wrapper">
 
-                                <p>
-                                    Share your skills, experience
-                                    and ideas.
-                                </p>
-                            </div>
-
-
-                            <div>
-                                <span>03</span>
-
-                                <p>
-                                    Connect with the SOKO.KE team.
-                                </p>
-                            </div>
-
-                        </div>
-
-                    </div>
-
-
-                    <!-- APPLICATION FORM -->
-                    <div class="application-form-container">
+                    <form
+                        id="applicationForm"
+                        class="application-form"
+                        action="https://script.google.com/macros/s/AKfycbwlIumIwb6Q6d6Hs_pvV2LzHLhFD_eH9QxowPjQp2sCqjBsRpXuetMH8NVtsmwj6XaZ/exec"
+                        method="POST"
+                        target="applicationResponse">
 
                         <div class="form-heading">
+                            <h3>Submit Your Application</h3>
+                            <p>Fill in your details below.</p>
+                        </div>
 
-                            <p class="section-label">JOIN OUR NETWORK</p>
 
-                            <h3>Submit your interest</h3>
+                        <div class="form-group">
+                            <label for="fullName">Full Name</label>
+                            <input
+                                type="text"
+                                id="fullName"
+                                name="fullName"
+                                placeholder="Enter your full name"
+                                required>
+                        </div>
 
-                            <p>
-                                Complete the form below to introduce
-                                yourself.
-                            </p>
+
+                        <div class="form-row">
+
+                            <div class="form-group">
+                                <label for="email">Email Address</label>
+                                <input
+                                    type="email"
+                                    id="email"
+                                    name="email"
+                                    placeholder="you@example.com"
+                                    required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="phone">Phone Number</label>
+                                <input
+                                    type="tel"
+                                    id="phone"
+                                    name="phone"
+                                    placeholder="07XXXXXXXX"
+                                    required>
+                            </div>
 
                         </div>
 
 
-                        <form
-                            id="opportunityForm"
-                            action="https://script.google.com/macros/s/AKfycbwlIumIwb6Q6d6Hs_pvV2LzHLhFD_eH9QxowPjQp2sCqjBsRpXuetMH8NVtsmwj6XaZ/exec"
-                            method="POST"
-                            target="applicationResponse"
-                        >
+                        <div class="form-row">
 
-
-                            <!-- NAME AND EMAIL -->
-                            <div class="form-row">
-
-                                <div class="form-group">
-
-                                    <label for="fullName">
-                                        Full Name *
-                                    </label>
-
-                                    <input
-                                        type="text"
-                                        id="fullName"
-                                        name="fullName"
-                                        placeholder="Your full name"
-                                        autocomplete="name"
-                                        required
-                                    >
-
-                                </div>
-
-
-                                <div class="form-group">
-
-                                    <label for="email">
-                                        Email Address *
-                                    </label>
-
-                                    <input
-                                        type="email"
-                                        id="email"
-                                        name="email"
-                                        placeholder="you@example.com"
-                                        autocomplete="email"
-                                        required
-                                    >
-
-                                </div>
-
-                            </div>
-
-
-                            <!-- PHONE AND PLATFORM -->
-                            <div class="form-row">
-
-                                <div class="form-group">
-
-                                    <label for="phone">
-                                        Phone Number *
-                                    </label>
-
-                                    <input
-                                        type="tel"
-                                        id="phone"
-                                        name="phone"
-                                        placeholder="07XXXXXXXX"
-                                        autocomplete="tel"
-                                        required
-                                    >
-
-                                </div>
-
-
-                                <div class="form-group">
-
-                                    <label for="interest">
-                                        Area of Interest *
-                                    </label>
-
-                                    <select
-                                        id="interest"
-                                        name="interest"
-                                        required
-                                    >
-
-                                        <option value="">
-                                            Select a platform
-                                        </option>
-
-                                        <option value="Soko Transit">
-                                            Soko Transit
-                                        </option>
-
-                                        <option value="Soko Pay">
-                                            Soko Pay
-                                        </option>
-
-                                        <option value="Soko Hub">
-                                            Soko Hub
-                                        </option>
-
-                                        <option value="Soko Energy">
-                                            Soko Energy
-                                        </option>
-
-                                        <option value="All Platforms">
-                                            All Platforms
-                                        </option>
-
-                                    </select>
-
-                                </div>
-
-                            </div>
-
-
-                            <!-- DEPARTMENT -->
                             <div class="form-group">
+                                <label for="interest">Area of Interest</label>
 
-                                <label for="department">
-                                    Preferred Department *
-                                </label>
-
-                                <select
-                                    id="department"
-                                    name="department"
-                                    required
-                                >
-
-                                    <option value="">
-                                        Choose a department
-                                    </option>
-
-                                    <option value="Technology and Development">
-                                        Technology and Development
-                                    </option>
-
-                                    <option value="Marketing and Communications">
-                                        Marketing and Communications
-                                    </option>
-
-                                    <option value="Business Development">
-                                        Business Development
-                                    </option>
-
-                                    <option value="Operations">
-                                        Operations
-                                    </option>
-
-                                    <option value="Finance and Administration">
-                                        Finance and Administration
-                                    </option>
-
-                                    <option value="Customer Experience">
-                                        Customer Experience
-                                    </option>
-
-                                    <option value="Other">
-                                        Other
-                                    </option>
-
+                                <select id="interest" name="interest" required>
+                                    <option value="">Select an option</option>
+                                    <option value="Training">Training</option>
+                                    <option value="Employment">Employment</option>
+                                    <option value="Internship">Internship</option>
+                                    <option value="Partnership">Partnership</option>
+                                    <option value="Other">Other</option>
                                 </select>
-
                             </div>
 
 
-                            <!-- PERSONAL INTRODUCTION -->
                             <div class="form-group">
+                                <label for="department">Preferred Department</label>
 
-                                <label for="introduction">
-                                    Tell us about yourself *
-                                </label>
-
-                                <textarea
-                                    id="introduction"
-                                    name="introduction"
-                                    rows="5"
-                                    placeholder="Introduce yourself, describe your skills and tell us how you would like to contribute..."
-                                    required
-                                ></textarea>
-
-                            </div>
-
-
-                            <!-- AVAILABILITY -->
-                            <div class="form-group">
-
-                                <label for="availability">
-                                    Availability *
-                                </label>
-
-                                <select
-                                    id="availability"
-                                    name="availability"
-                                    required
-                                >
-
-                                    <option value="">
-                                        Select your availability
-                                    </option>
-
-                                    <option value="Full-time">
-                                        Full-time
-                                    </option>
-
-                                    <option value="Part-time">
-                                        Part-time
-                                    </option>
-
-                                    <option value="Flexible">
-                                        Flexible
-                                    </option>
-
-                                    <option value="Remote">
-                                        Remote
-                                    </option>
-
-                                    <option value="Project-based">
-                                        Project-based
-                                    </option>
-
+                                <select id="department" name="department" required>
+                                    <option value="">Select a department</option>
+                                    <option value="Technology">Technology</option>
+                                    <option value="Marketing">Marketing</option>
+                                    <option value="Operations">Operations</option>
+                                    <option value="Business Development">Business Development</option>
+                                    <option value="Customer Support">Customer Support</option>
+                                    <option value="Other">Other</option>
                                 </select>
-
                             </div>
 
-
-                            <!-- CV OR PORTFOLIO -->
-                            <div class="form-group">
-
-                                <label for="cvLink">
-                                    CV / Portfolio Link
-                                </label>
-
-                                <input
-                                    type="url"
-                                    id="cvLink"
-                                    name="cvLink"
-                                    placeholder="https://your-portfolio-or-cv-link.com"
-                                >
-
-                                <small>
-                                    Optional. You can share a Google Drive,
-                                    LinkedIn or portfolio link.
-                                </small>
-
-                            </div>
+                        </div>
 
 
-                            <!-- SUBMIT BUTTON -->
-                            <button
-                                type="submit"
-                                class="primary-button"
-                                id="applicationSubmit"
-                            >
-                                Submit Application <span>→</span>
-                            </button>
+                        <div class="form-group">
+                            <label for="introduction">Tell Us About Yourself</label>
+
+                            <textarea
+                                id="introduction"
+                                name="introduction"
+                                rows="4"
+                                placeholder="Briefly introduce yourself and tell us why you are interested..."
+                                required></textarea>
+                        </div>
 
 
-                            <!-- APPLICATION FEEDBACK -->
-                            <p
-                                id="applicationMessage"
-                                class="form-message"
-                                role="status"
-                                aria-live="polite"
-                            ></p>
+                        <div class="form-group">
+                            <label for="availability">Availability</label>
 
-                        </form>
+                            <select id="availability" name="availability" required>
+                                <option value="">Select your availability</option>
+                                <option value="Full-time">Full-time</option>
+                                <option value="Part-time">Part-time</option>
+                                <option value="Weekends">Weekends</option>
+                                <option value="Flexible">Flexible</option>
+                            </select>
+                        </div>
 
 
-                        <!-- HIDDEN RESPONSE FRAME -->
-                        <iframe
-                            name="applicationResponse"
-                            id="applicationResponse"
-                            title="Application submission response"
-                            style="display: none;"
-                        ></iframe>
+                        <div class="form-group">
+                            <label for="cvLink">
+                                CV / Portfolio Link
+                                <span class="optional-label">(Optional)</span>
+                            </label>
 
-                    </div>
+                            <input
+                                type="url"
+                                id="cvLink"
+                                name="cvLink"
+                                placeholder="https://">
+                        </div>
+
+
+                        <button type="submit" class="btn btn-primary form-submit">
+                            Submit Application
+                        </button>
+
+                        <p class="form-note">
+                            Your application will be reviewed by the SOKO.KE team.
+                        </p>
+
+                        <div id="formMessage" class="form-message" aria-live="polite"></div>
+
+                    </form>
+
+                    <iframe
+                        name="applicationResponse"
+                        id="applicationResponse"
+                        title="Application response"
+                        style="display: none;">
+                    </iframe>
 
                 </div>
 
@@ -878,27 +671,43 @@
         </section>
 
 
-        <!-- CONTACT SECTION -->
-        <section class="section contact-section" id="contact">
+        <!-- CONTACT -->
 
-            <div class="container contact-content">
+        <section class="contact-section section-padding" id="contact">
 
-                <p class="section-label">GET IN TOUCH</p>
+            <div class="container">
 
-                <h2>Have an idea? Let's talk.</h2>
+                <div class="contact-heading">
+                    <p class="eyebrow">LET'S CONNECT</p>
 
-                <p>
-                    Whether you are interested in our platforms,
-                    exploring a partnership or simply want to learn
-                    more about SOKO.KE, we would love to hear from you.
-                </p>
+                    <h2>
+                        Have an idea?<br>
+                        <span>Let's talk.</span>
+                    </h2>
 
-                <a
-                    href="mailto:sokoshows@gmail.com"
-                    class="primary-button"
-                >
-                    Contact SOKO.KE <span>→</span>
-                </a>
+                    <p>
+                        Whether you are interested in our platforms,
+                        exploring a partnership or simply want to learn
+                        more about SOKO.KE, we'd be glad to hear from you.
+                    </p>
+                </div>
+
+
+                <div class="contact-grid">
+
+                    <a href="tel:+254792224347" class="contact-card">
+                        <span class="contact-icon">☎</span>
+                        <span class="contact-label">CALL US</span>
+                        <h3>0792224347</h3>
+                    </a>
+
+                    <a href="mailto:sokoshows@gmail.com" class="contact-card">
+                        <span class="contact-icon">✉</span>
+                        <span class="contact-label">EMAIL US</span>
+                        <h3>sokoshows@gmail.com</h3>
+                    </a>
+
+                </div>
 
             </div>
 
@@ -908,36 +717,71 @@
 
 
     <!-- FOOTER -->
-    <footer class="footer">
 
-        <div class="container footer-content">
+    <footer class="site-footer">
+
+        <div class="container footer-main">
 
             <div class="footer-brand">
 
-                <a href="#home" class="footer-logo">
-                    SOKO.KE
+                <a href="index.html" class="logo footer-logo">
+                    <img src="images/soko-logo.jpg" alt="SOKO.KE Logo">
+                    <span>SOKO.KE</span>
                 </a>
 
-                <p>Building technology around Kenya.</p>
+                <p>
+                    Technology built around Kenya.
+                    Connecting ideas, people and possibilities.
+                </p>
 
             </div>
 
 
             <div class="footer-links">
 
-                <a href="#home">Home</a>
-                <a href="#about">About</a>
-                <a href="#products">Products</a>
-                <a href="#opportunities">Opportunities</a>
-                <a href="#contact">Contact</a>
+                <h4>Explore</h4>
+
+                <a href="#about">About Us</a>
+                <a href="#products">Our Products</a>
+                <a href="#innovation">Innovation</a>
+                <a href="#partnerships">Partnerships</a>
 
             </div>
 
 
-            <p class="copyright">
-                © <span class="current-year">2026</span> SOKO.KE.
+            <div class="footer-links">
+
+                <h4>Our Platforms</h4>
+
+                <a href="products/transit.html">Soko Transit</a>
+                <a href="products/pay.html">Soko Pay</a>
+                <a href="products/hub.html">Soko Hub</a>
+                <a href="products/energy.html">Soko Energy</a>
+
+            </div>
+
+
+            <div class="footer-links">
+
+                <h4>Get in Touch</h4>
+
+                <a href="tel:+254792224347">0792224347</a>
+                <a href="mailto:sokoshows@gmail.com">sokoshows@gmail.com</a>
+                <a href="#opportunities">Opportunities</a>
+
+            </div>
+
+        </div>
+
+
+        <div class="container footer-bottom">
+
+            <p>
+                © <span id="currentYear"></span> SOKO.KE.
                 All rights reserved.
             </p>
+
+            <p>Built around Kenya. Designed for possibilities.</p>
 
         </div>
 
