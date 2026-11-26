@@ -13,27 +13,27 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const menuButton = document.querySelector(".menu-toggle");
     const navigation = document.querySelector(".nav-links");
-    const navigationLinks = document.querySelectorAll(".nav-links a");
 
     if (menuButton && navigation) {
+
+        const navigationLinks = navigation.querySelectorAll("a");
+
+        function closeNavigation() {
+            navigation.classList.remove("active");
+            menuButton.setAttribute("aria-expanded", "false");
+        }
 
         menuButton.addEventListener("click", () => {
 
             const isOpen = navigation.classList.toggle("active");
 
-            menuButton.setAttribute("aria-expanded", isOpen);
+            menuButton.setAttribute("aria-expanded", String(isOpen));
 
         });
 
         navigationLinks.forEach((link) => {
 
-            link.addEventListener("click", () => {
-
-                navigation.classList.remove("active");
-
-                menuButton.setAttribute("aria-expanded", "false");
-
-            });
+            link.addEventListener("click", closeNavigation);
 
         });
 
@@ -43,11 +43,7 @@ document.addEventListener("DOMContentLoaded", () => {
             const clickedMenuButton = menuButton.contains(event.target);
 
             if (!clickedInsideMenu && !clickedMenuButton) {
-
-                navigation.classList.remove("active");
-
-                menuButton.setAttribute("aria-expanded", "false");
-
+                closeNavigation();
             }
 
         });
@@ -55,11 +51,7 @@ document.addEventListener("DOMContentLoaded", () => {
         document.addEventListener("keydown", (event) => {
 
             if (event.key === "Escape") {
-
-                navigation.classList.remove("active");
-
-                menuButton.setAttribute("aria-expanded", "false");
-
+                closeNavigation();
             }
 
         });
@@ -71,32 +63,40 @@ document.addEventListener("DOMContentLoaded", () => {
     // 2. AUTOMATIC FOOTER YEAR
     // =====================================
 
-    const yearElement = document.querySelector(".current-year");
+    const yearElements = document.querySelectorAll(
+        ".current-year, #currentYear"
+    );
 
-    if (yearElement) {
+    yearElements.forEach((element) => {
 
-        yearElement.textContent = new Date().getFullYear();
+        element.textContent = new Date().getFullYear();
 
-    }
+    });
 
 
     // =====================================
     // 3. SMOOTH SCROLLING
     // =====================================
 
-    const pageLinks = document.querySelectorAll('a[href^="#"]');
+    const pageLinks = document.querySelectorAll('a[href*="#"]');
 
     pageLinks.forEach((link) => {
 
         link.addEventListener("click", (event) => {
 
-            const targetId = link.getAttribute("href");
+            const url = new URL(link.href, window.location.href);
 
-            if (!targetId || targetId === "#") {
+            // Only handle links pointing to the current page.
+            if (url.pathname !== window.location.pathname) {
                 return;
             }
 
-            const targetSection = document.querySelector(targetId);
+            if (!url.hash || url.hash === "#") {
+                return;
+            }
+
+            const targetId = decodeURIComponent(url.hash.substring(1));
+            const targetSection = document.getElementById(targetId);
 
             if (targetSection) {
 
@@ -106,6 +106,9 @@ document.addEventListener("DOMContentLoaded", () => {
                     behavior: "smooth",
                     block: "start"
                 });
+
+                // Update the address bar without an abrupt jump.
+                history.replaceState(null, "", url.hash);
 
             }
 
@@ -118,10 +121,20 @@ document.addEventListener("DOMContentLoaded", () => {
     // 4. OPPORTUNITIES APPLICATION FORM
     // =====================================
 
-    const applicationForm = document.getElementById("opportunityForm");
-    const applicationFrame = document.getElementById("applicationResponse");
-    const applicationButton = document.getElementById("applicationSubmit");
-    const applicationMessage = document.getElementById("applicationMessage");
+    const applicationForm =
+        document.getElementById("opportunityForm") ||
+        document.getElementById("applicationForm");
+
+    const applicationFrame =
+        document.getElementById("applicationResponse");
+
+    const applicationButton =
+        document.getElementById("applicationSubmit") ||
+        document.querySelector(".form-submit");
+
+    const applicationMessage =
+        document.getElementById("applicationMessage") ||
+        document.getElementById("formMessage");
 
     if (
         applicationForm &&
@@ -135,8 +148,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
         const originalButtonText = applicationButton.innerHTML;
 
-
-        // Display application feedback
+        // Display application feedback.
         function showMessage(message, type) {
 
             applicationMessage.textContent = message;
@@ -144,11 +156,17 @@ document.addEventListener("DOMContentLoaded", () => {
 
         }
 
+        // Restore the application button.
+        function restoreButton() {
 
-        // Listen for the actual Apps Script response
+            applicationButton.disabled = false;
+            applicationButton.innerHTML = originalButtonText;
+
+        }
+
+        // Listen for the actual Apps Script response.
         window.addEventListener("message", (event) => {
 
-            // Only accept messages from our application iframe
             if (event.source !== applicationFrame.contentWindow) {
                 return;
             }
@@ -170,25 +188,30 @@ document.addEventListener("DOMContentLoaded", () => {
 
             isSubmitting = false;
 
-            applicationButton.disabled = false;
-            applicationButton.innerHTML = originalButtonText;
+            restoreButton();
 
             if (response.success) {
 
-                showMessage(response.message, "success");
+                showMessage(
+                    response.message || "Your application was submitted successfully.",
+                    "success"
+                );
 
                 applicationForm.reset();
 
             } else {
 
-                showMessage(response.message, "error");
+                showMessage(
+                    response.message || "Something went wrong. Please try again.",
+                    "error"
+                );
 
             }
 
         });
 
 
-        // Handle application submission
+        // Handle application submission.
         applicationForm.addEventListener("submit", (event) => {
 
             if (isSubmitting) {
@@ -200,9 +223,7 @@ document.addEventListener("DOMContentLoaded", () => {
             }
 
             if (!applicationForm.checkValidity()) {
-
                 return;
-
             }
 
             isSubmitting = true;
@@ -217,8 +238,12 @@ document.addEventListener("DOMContentLoaded", () => {
             );
 
 
-            // Warn the applicant if no response arrives
+            // Warn the applicant if no response arrives.
             confirmationTimer = setTimeout(() => {
+
+                isSubmitting = false;
+
+                restoreButton();
 
                 showMessage(
                     "We haven't received confirmation yet. Please contact SOKO.KE before trying to submit again.",
@@ -230,5 +255,23 @@ document.addEventListener("DOMContentLoaded", () => {
         });
 
     }
+
+
+    // =====================================
+    // 5. GENERAL IMAGE FALLBACK
+    // =====================================
+
+    const images = document.querySelectorAll("img");
+
+    images.forEach((image) => {
+
+        image.addEventListener("error", () => {
+
+            image.classList.add("image-unavailable");
+
+        });
+
+    });
+
 
 });
